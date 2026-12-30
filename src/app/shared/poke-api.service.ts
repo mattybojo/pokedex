@@ -1,10 +1,10 @@
 import { effect, inject, Injectable, signal } from '@angular/core';
-import { map, startCase } from 'lodash-es';
+import { startCase } from 'lodash-es';
 import { EvolutionChain, Item, Location, LocationArea, LocationAreaName, LocationAreaPokemonEncounter, Move, MoveElement, MoveFlavorTextEntry, NamedAPIResourceList, PastDamageRelation, PastType, PastTypeType, PastValue, Pokedex, PokedexNumber, PokedexObject, PokemonEncounter, PokemonGameIndex, PokemonSpecies, PokemonSpeciesFlavorTextEntry, PokemonType, Region, Type, TypeDamageRelations, Version, VersionGroup, VersionGroupDetail } from 'pokeapi-js-wrapper';
 import { environment } from '../../environments/environment';
 import { MoveDetail, PokemonInfo, PokemonTypeListItem } from '../app.beans';
-import { getGenerationNumber, getIdFromUrl, romanToInt } from './../app.helpers';
 import { AppService } from '../app.service';
+import { getGenerationNumber, getIdFromUrl, romanToInt } from './../app.helpers';
 
 @Injectable({
   providedIn: 'root'
@@ -367,7 +367,7 @@ export class PokeApiService {
       // Get the version group of this past value
       // Check if the currently selected generation is before the pastValues generation
       // If the currently selected version groups' generation is before the pastValues generation, use those values to update the move's details
-      if (currentGenNumber <= romanToInt(getGenerationNumber((await this.getVersionGroupDetails(getIdFromUrl(pastValuesArr[i].version_group.url)!)).generation.name))) {
+      if (currentGenNumber < romanToInt(getGenerationNumber((await this.getVersionGroupDetails(getIdFromUrl(pastValuesArr[i].version_group.url)!)).generation.name))) {
         newMove.power = pastValuesArr[i].power != null ? pastValuesArr[i].power! : newMove.power;
         newMove.accuracy = pastValuesArr[i].accuracy != null ? pastValuesArr[i].accuracy! : newMove.accuracy;
         newMove.pp = pastValuesArr[i].pp != null ? pastValuesArr[i].pp! : newMove.pp;
@@ -380,7 +380,7 @@ export class PokeApiService {
       }
     }
 
-    return { ...newMove }
+    return { ...newMove };
   }
 
   private async pokemonMoveMapper(move: Move, currentGenNumber: number): Promise<Move> {
