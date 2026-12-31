@@ -16,11 +16,11 @@
       <label for="on_label">Filter Pokemon By Name</label>
     </p-floatlabel>
   </p-card>
-  @for (regionalLocation of filteredLocations; track regionalLocations) {
+  @for (regionalLocation of filteredLocations; track regionalLocation.region) {
     <p-card styleClass="my-2">
       <h2 class="text-center my-0">{{ regionalLocation.region }}</h2>
     </p-card>
-    @for (location of regionalLocation.location; track location) {
+    @for (location of regionalLocation.location; track location.name) {
       <p-accordion>
         <p-accordion-panel class="my-2">
           <p-accordion-header>{{ location.name }}</p-accordion-header>

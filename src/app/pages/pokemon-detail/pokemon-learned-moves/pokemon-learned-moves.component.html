@@ -3,7 +3,7 @@
   [toggleable]="true"
   styleClass="mt-2"
 >
-  @for (move of levelupMoves; track move) {
+  @for (move of levelupMoves; track move.move.id) {
     <pokemon-move [move]="move"></pokemon-move>
   }
 </p-panel>
@@ -12,7 +12,7 @@
   [toggleable]="true"
   styleClass="mt-2"
 >
-  @for (hm of hms; track hm) {
+  @for (hm of hms; track hm.move.id) {
     <pokemon-move [move]="hm"></pokemon-move>
   }
 </p-panel>
@@ -21,7 +21,7 @@
   [toggleable]="true"
   styleClass="mt-2"
 >
-  @for (tm of tms; track tm) {
+  @for (tm of tms; track tm.move.id) {
     <pokemon-move [move]="tm"></pokemon-move>
   }
 </p-panel>
@@ -31,7 +31,7 @@
     [toggleable]="true"
     styleClass="mt-2"
   >
-    @for (move of eggMoves; track move) {
+    @for (move of eggMoves; track move.move.id) {
       <pokemon-move [move]="move"></pokemon-move>
     }
   </p-panel>
@@ -42,7 +42,7 @@
     [toggleable]="true"
     styleClass="mt-2"
   >
-    @for (move of tutorMoves; track move) {
+    @for (move of tutorMoves; track move.move.id) {
       <pokemon-move [move]="move"></pokemon-move>
     }
   </p-panel>

@@ -20,7 +20,7 @@
           size="lg"
         ></fa-icon>
       </p-button>
-      @for (type of resistances; track type) {
+      @for (type of resistances; track type.type) {
         <div
           class="icon mr-2"
           [ngClass]="type.type"
@@ -64,7 +64,7 @@
           size="lg"
         ></fa-icon>
       </p-button>
-      @for (type of weaknesses; track type) {
+      @for (type of weaknesses; track type.type) {
         <div
           class="icon mr-2"
           [ngClass]="type.type"
@@ -106,7 +106,7 @@
             size="lg"
           ></fa-icon>
         </p-button>
-        @for (type of immunities; track type) {
+        @for (type of immunities; track type.type) {
           <div
             class="icon mr-2"
             [ngClass]="type.type"
