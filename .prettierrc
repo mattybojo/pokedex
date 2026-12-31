@@ -2,11 +2,20 @@
   "useTabs": false,
   "tabWidth": 2,
   "singleQuote": true,
+  "printWidth": 120,
+  "trailingComma": "es5",
+  "endOfLine": "auto",
   "overrides": [
     {
       "files": "*.md",
       "options": {
         "proseWrap": "never"
+      }
+    },
+    {
+      "files": "*.html",
+      "options": {
+        "singleAttributePerLine": true
       }
     }
   ]
