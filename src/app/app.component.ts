@@ -8,10 +8,9 @@ import { PokeApiService } from './shared/poke-api.service';
   imports: [HeaderComponent, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class AppComponent {
-
   private pokeApi = inject(PokeApiService);
 
   constructor() {

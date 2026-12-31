@@ -12,10 +12,9 @@ import { RouterModule } from '@angular/router';
   imports: [SelectModule, CommonModule, FormsModule, RouterModule],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class HeaderComponent implements AfterViewInit {
-
   versionList: VersionLookup[] = [];
   selectedVersion: VersionLookup | undefined;
 
@@ -25,8 +24,8 @@ export class HeaderComponent implements AfterViewInit {
   constructor() {
     let foundIndex: number | undefined;
     effect(() => {
-      this.versionList = this.pokeApi.versionList().map(v => {
-        foundIndex = v.names.findIndex(n => n.language.name === 'en');
+      this.versionList = this.pokeApi.versionList().map((v) => {
+        foundIndex = v.names.findIndex((n) => n.language.name === 'en');
         if (foundIndex) {
           return { key: v.name, value: v.names[foundIndex].name };
         } else {
@@ -37,11 +36,11 @@ export class HeaderComponent implements AfterViewInit {
   }
   ngAfterViewInit(): void {
     if (this.pokeApi.selectedVersion()) {
-      this.selectedVersion = this.versionList.find(x => x.key === this.pokeApi.selectedVersion()?.name)!;
+      this.selectedVersion = this.versionList.find((x) => x.key === this.pokeApi.selectedVersion()?.name)!;
     }
   }
 
   setVersion(e: SelectChangeEvent): void {
-    this.pokeApi.selectedVersion.set(this.pokeApi.versionList().find(v => v.name === e.value)!);
+    this.pokeApi.selectedVersion.set(this.pokeApi.versionList().find((v) => v.name === e.value)!);
   }
 }

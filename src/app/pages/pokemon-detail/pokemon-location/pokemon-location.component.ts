@@ -12,10 +12,9 @@ import { PokeApiService } from '../../../shared/poke-api.service';
   imports: [PanelModule, TableModule],
   templateUrl: './pokemon-location.component.html',
   styleUrl: './pokemon-location.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class PokemonLocationComponent {
-
   @Input() pokemonName!: string;
 
   encounterInfo: PokemonEncounterDetails[] = [];
@@ -29,21 +28,23 @@ export class PokemonLocationComponent {
         // Get location area information
         for (const encounter of this.pokeApi.encounterLocations()) {
           this.encounterInfo = [];
-          this.pokeApi.getEncounterLocationArea(getIdFromUrl(encounter.location_area.url)!).then((area: LocationArea) => {
-            encounter.version_details.forEach(v => {
-              v.encounter_details.forEach(ed => {
-                this.encounterInfo.push({
-                  locationName: getNameFromObject(area.names)!,
-                  levelString: getEncounterLevel(ed),
-                  level: ed.min_level,
-                  method: `${capitalize(ed.method.name.replaceAll('-', ' '))}`,
-                  pctChance: `${ed.chance}%`,
-                  conditionValues: ed.condition_values
+          this.pokeApi
+            .getEncounterLocationArea(getIdFromUrl(encounter.location_area.url)!)
+            .then((area: LocationArea) => {
+              encounter.version_details.forEach((v) => {
+                v.encounter_details.forEach((ed) => {
+                  this.encounterInfo.push({
+                    locationName: getNameFromObject(area.names)!,
+                    levelString: getEncounterLevel(ed),
+                    level: ed.min_level,
+                    method: `${capitalize(ed.method.name.replaceAll('-', ' '))}`,
+                    pctChance: `${ed.chance}%`,
+                    conditionValues: ed.condition_values,
+                  });
                 });
               });
             });
-          });
-        };
+        }
       }
     });
   }

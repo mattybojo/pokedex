@@ -11,17 +11,16 @@ import { PokeApiService } from '../../../shared/poke-api.service';
   imports: [CardModule, ChipModule, DecimalPipe],
   templateUrl: './pokemon-list-entry.component.html',
   styleUrl: './pokemon-list-entry.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class PokemonListEntryComponent {
-
   @Input() pokemon!: PokemonInfo;
 
   // DI
   private pokeApi = inject(PokeApiService);
   private router = inject(Router);
 
-  constructor() { }
+  constructor() {}
 
   loadPokemonDetail(pokemon: PokemonInfo): void {
     this.pokeApi.selectedPokemon.set(pokemon);

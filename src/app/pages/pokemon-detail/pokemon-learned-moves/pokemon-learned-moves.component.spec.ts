@@ -8,9 +8,8 @@ describe('PokemonLearnedMovesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PokemonLearnedMovesComponent]
-    })
-    .compileComponents();
+      imports: [PokemonLearnedMovesComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonLearnedMovesComponent);
     component = fixture.componentInstance;

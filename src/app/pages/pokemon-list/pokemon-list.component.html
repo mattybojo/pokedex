@@ -1,7 +1,10 @@
 @if (appService.isLoading()) {
   <loading-spinner></loading-spinner>
 } @else if (pokeApi.pokemonList().length > 0) {
-  <p-card class="pokemon-filter-card" styleClass="my-2">
+  <p-card
+    class="pokemon-filter-card"
+    styleClass="my-2"
+  >
     <div class="flex">
       <p-floatlabel variant="on">
         <input
@@ -27,7 +30,10 @@
         (onChange)="onFilterPokemon()"
         styleClass="ml-2"
       >
-        <ng-template let-type #item>
+        <ng-template
+          let-type
+          #item
+        >
           <div class="flex w-full">
             <div
               class="icon mr-2 flex align-items-center w-full"
@@ -52,16 +58,17 @@
         optionLabel="type"
         optionValue="lowercaseType"
         [showClear]="true"
-        [disabled]="
-          pokeApi.pokemonTypesList().length === 0 || !typeFilterValue[0]
-        "
+        [disabled]="pokeApi.pokemonTypesList().length === 0 || !typeFilterValue[0]"
         class="type-select"
         [filter]="true"
         filterBy="type"
         (onChange)="onFilterPokemon()"
         styleClass="ml-2"
       >
-        <ng-template let-type #item>
+        <ng-template
+          let-type
+          #item
+        >
           <div class="flex w-full">
             <div
               class="icon mr-2 flex align-items-center w-full"

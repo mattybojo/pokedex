@@ -8,9 +8,8 @@ describe('LocationAreaComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LocationAreaComponent]
-    })
-    .compileComponents();
+      imports: [LocationAreaComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LocationAreaComponent);
     component = fixture.componentInstance;

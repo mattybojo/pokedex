@@ -9,7 +9,7 @@ import { MoveDetail } from '../../../../app.beans';
   imports: [CardModule, TooltipModule, UpperCasePipe],
   templateUrl: './pokemon-move.component.html',
   styleUrl: './pokemon-move.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class PokemonMoveComponent {
   @Input() move!: MoveDetail;

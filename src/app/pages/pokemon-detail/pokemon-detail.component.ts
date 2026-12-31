@@ -6,20 +6,28 @@ import { PanelModule } from 'primeng/panel';
 import { TooltipModule } from 'primeng/tooltip';
 import { PokeApiService } from '../../shared/poke-api.service';
 import { PokemonEvolutionComponent } from './pokemon-evolution/pokemon-evolution.component';
-import { PokemonLearnedMovesComponent } from "./pokemon-learned-moves/pokemon-learned-moves.component";
-import { PokemonLocationComponent } from "./pokemon-location/pokemon-location.component";
+import { PokemonLearnedMovesComponent } from './pokemon-learned-moves/pokemon-learned-moves.component';
+import { PokemonLocationComponent } from './pokemon-location/pokemon-location.component';
 import { PokemonTypeComponent } from './pokemon-type/pokemon-type.component';
 import { PokemonInfo } from '../../app.beans';
 
 @Component({
   selector: 'app-pokemon-detail',
-  imports: [PanelModule, ImageModule, TooltipModule, CommonModule, PokemonEvolutionComponent, PokemonLocationComponent, PokemonLearnedMovesComponent, PokemonTypeComponent],
+  imports: [
+    PanelModule,
+    ImageModule,
+    TooltipModule,
+    CommonModule,
+    PokemonEvolutionComponent,
+    PokemonLocationComponent,
+    PokemonLearnedMovesComponent,
+    PokemonTypeComponent,
+  ],
   templateUrl: './pokemon-detail.component.html',
   styleUrl: './pokemon-detail.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class PokemonDetailComponent implements OnDestroy {
-
   imageSize: string = '50';
   pokemonId: number;
   pokemon!: PokemonInfo;

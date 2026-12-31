@@ -16,13 +16,24 @@ import { PokemonListEntryComponent } from './pokemon-list-entry/pokemon-list-ent
 
 @Component({
   selector: 'app-pokemon-list',
-  imports: [SelectModule, CardModule, ChipModule, FloatLabel, InputTextModule, SelectModule, ImageModule, FormsModule, CommonModule, PokemonListEntryComponent, LoadingSpinnerComponent],
+  imports: [
+    SelectModule,
+    CardModule,
+    ChipModule,
+    FloatLabel,
+    InputTextModule,
+    SelectModule,
+    ImageModule,
+    FormsModule,
+    CommonModule,
+    PokemonListEntryComponent,
+    LoadingSpinnerComponent,
+  ],
   templateUrl: './pokemon-list.component.html',
   styleUrl: './pokemon-list.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class PokemonListComponent {
-
   filteredPokemonList: PokemonInfo[] = [];
 
   nameFilterValue: string = '';
@@ -51,12 +62,17 @@ export class PokemonListComponent {
       this.typeFilterValue[1] = null;
     }
     // Create the types array that will be used for comparison
-    this.typeFilterValue.forEach(x => x && x.length > 0 ? filterTypes.push(x) : null);
-    this.filteredPokemonList = this.pokeApi.pokemonList().filter(x => !isEmpty(this.nameFilterValue) ? x.details.name.includes(this.nameFilterValue.toLowerCase()) : true).filter(x => {
-      let pokeTypes = x.details.types.map(t => t.type.name);
-      // Compare the types arrays while ignoring order of types
-      return filterTypes.length === 0 ? true : isEqualWith(pokeTypes, filterTypes, this.pokemonTypesComparator);
-    });
+    this.typeFilterValue.forEach((x) => (x && x.length > 0 ? filterTypes.push(x) : null));
+    this.filteredPokemonList = this.pokeApi
+      .pokemonList()
+      .filter((x) =>
+        !isEmpty(this.nameFilterValue) ? x.details.name.includes(this.nameFilterValue.toLowerCase()) : true
+      )
+      .filter((x) => {
+        let pokeTypes = x.details.types.map((t) => t.type.name);
+        // Compare the types arrays while ignoring order of types
+        return filterTypes.length === 0 ? true : isEqualWith(pokeTypes, filterTypes, this.pokemonTypesComparator);
+      });
   }
 
   private pokemonTypesComparator(a: string[], b: string[]) {

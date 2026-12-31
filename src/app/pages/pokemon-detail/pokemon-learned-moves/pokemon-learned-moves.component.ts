@@ -11,7 +11,7 @@ import { PokemonMoveComponent } from './pokemon-move/pokemon-move.component';
   imports: [PanelModule, PokemonMoveComponent],
   templateUrl: './pokemon-learned-moves.component.html',
   styleUrl: './pokemon-learned-moves.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class PokemonLearnedMovesComponent {
   tms: MoveDetail[] = [];
@@ -50,11 +50,24 @@ export class PokemonLearnedMovesComponent {
                 break;
               case 'machine':
                 // Check if TM or HM and assign accordingly
-                machine = await this.pokeApi.getMachineDetails(getIdFromUrl(move.move.machines.find(x => x.version_group.name === this.pokeApi.selectedVersionGroup()!.name)!.machine.url)!);
+                machine = await this.pokeApi.getMachineDetails(
+                  getIdFromUrl(
+                    move.move.machines.find((x) => x.version_group.name === this.pokeApi.selectedVersionGroup()!.name)!
+                      .machine.url
+                  )!
+                );
                 if (machine.item.name.includes('tm')) {
-                  this.tms.push({ move: move.move, detail: [detail], machineNumber: machine.item.name.toUpperCase() });
+                  this.tms.push({
+                    move: move.move,
+                    detail: [detail],
+                    machineNumber: machine.item.name.toUpperCase(),
+                  });
                 } else {
-                  this.hms.push({ move: move.move, detail: [detail], machineNumber: machine.item.name.toUpperCase() });
+                  this.hms.push({
+                    move: move.move,
+                    detail: [detail],
+                    machineNumber: machine.item.name.toUpperCase(),
+                  });
                 }
                 break;
               case 'stadium-surfing-pikachu':
@@ -69,8 +82,8 @@ export class PokemonLearnedMovesComponent {
               default:
                 console.error('Unknown move learn method.');
             }
-          };
-        };
+          }
+        }
 
         this.tms.sort(this.machineComparator);
         this.hms.sort(this.machineComparator);

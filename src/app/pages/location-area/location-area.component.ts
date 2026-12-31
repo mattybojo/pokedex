@@ -2,7 +2,13 @@ import { TitleCasePipe } from '@angular/common';
 import { Component, effect, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { capitalize } from 'lodash-es';
-import { LocationArea, LocationAreaPokemonEncounter, PokemonEncounterVersionDetail, PurpleEncounterDetail, Region } from 'pokeapi-js-wrapper';
+import {
+  LocationArea,
+  LocationAreaPokemonEncounter,
+  PokemonEncounterVersionDetail,
+  PurpleEncounterDetail,
+  Region,
+} from 'pokeapi-js-wrapper';
 import { AccordionModule } from 'primeng/accordion';
 import { CardModule } from 'primeng/card';
 import { FloatLabel } from 'primeng/floatlabel';
@@ -16,13 +22,21 @@ import { PokeApiService } from '../../shared/poke-api.service';
 
 @Component({
   selector: 'app-location-area',
-  imports: [AccordionModule, TableModule, CardModule, InputTextModule, FloatLabel, FormsModule, TitleCasePipe, LoadingSpinnerComponent],
+  imports: [
+    AccordionModule,
+    TableModule,
+    CardModule,
+    InputTextModule,
+    FloatLabel,
+    FormsModule,
+    TitleCasePipe,
+    LoadingSpinnerComponent,
+  ],
   templateUrl: './location-area.component.html',
   styleUrl: './location-area.component.scss',
-  standalone: true
+  standalone: true,
 })
 export class LocationAreaComponent {
-
   regionalLocations: PokemonRegionalLocations[] = [];
   filteredLocations: PokemonRegionalLocations[] = [];
 
@@ -52,15 +66,21 @@ export class LocationAreaComponent {
                     method: `${capitalize(ed.method.name.replaceAll('-', ' '))}`,
                     pctChance: `${ed.chance}%`,
                     conditionValues: ed.condition_values,
-                    pokemonName: encounter.pokemon.name
+                    pokemonName: encounter.pokemon.name,
                   });
                 });
               });
             });
-            pokemonLocationArea.push({ name: area.names[0].name, encounters: encounterInfo });
+            pokemonLocationArea.push({
+              name: area.names[0].name,
+              encounters: encounterInfo,
+            });
             encounterInfo = [];
           });
-          this.regionalLocations.push({ region: region.names[0].name, location: pokemonLocationArea });
+          this.regionalLocations.push({
+            region: region.names[0].name,
+            location: pokemonLocationArea,
+          });
           pokemonLocationArea = [];
         });
         this.filteredLocations = this.regionalLocations;
@@ -70,16 +90,18 @@ export class LocationAreaComponent {
   }
 
   onFilterPokemon(): void {
-    this.filteredLocations = this.regionalLocations.map(x => {
+    this.filteredLocations = this.regionalLocations.map((x) => {
       return {
         ...x,
-        location: x.location.map(l => {
-          return {
-            ...l,
-            encounters: l.encounters.filter(e => e.pokemonName?.includes(this.filterValue))
-          };
-        }).filter(l => l.encounters.length > 0)
-      }
+        location: x.location
+          .map((l) => {
+            return {
+              ...l,
+              encounters: l.encounters.filter((e) => e.pokemonName?.includes(this.filterValue)),
+            };
+          })
+          .filter((l) => l.encounters.length > 0),
+      };
     });
   }
 }

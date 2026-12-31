@@ -6,8 +6,6 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
   imports: [ProgressSpinnerModule],
   templateUrl: './loading-spinner.component.html',
   styleUrl: './loading-spinner.component.scss',
-  standalone: true
+  standalone: true,
 })
-export class LoadingSpinnerComponent {
-
-}
+export class LoadingSpinnerComponent {}

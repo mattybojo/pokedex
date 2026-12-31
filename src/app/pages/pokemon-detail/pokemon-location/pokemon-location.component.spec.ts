@@ -8,9 +8,8 @@ describe('PokemonLocationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PokemonLocationComponent]
-    })
-    .compileComponents();
+      imports: [PokemonLocationComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PokemonLocationComponent);
     component = fixture.componentInstance;
